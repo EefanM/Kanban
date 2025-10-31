@@ -54,16 +54,14 @@ namespace AssetTrackingSystem
             string model = txtModel.Text.ToString();
             string manufacturer = txtMan.Text.ToString();
             string type = txtType.Text.ToString();
-            //int IP = int.Parse(txtIP.Text.ToString());
-            //DateTime purDate = dateBox.Value;
+            int IP = int.Parse(txtIP.Text.ToString());
+            DateTime purDate = dateBox.Value;
             string note = txtNote.Text.ToString();
             int empID = 0;
 
-
-            //string query = "insert into AssetDB values('{txtName.Text.ToString()}','{txtModel.Text.ToString()}''{txtMan.Text.ToString()}''{txtType.Text.ToString()}''{txtIP.Text.ToString()}''{dateBox.Value}''{0}')";
-
+            //SQL injection
             string query = "insert into[mssql0800323].[dbo].[AssetDB](AssetName, Model, Manufacturer, AssetType, IPAdd, PurDate, Notes, EmpID)" +
-            "values(@name, @model, @man, @type, 65, '2000-10-10', @notes, 0);";
+            "values(@name, @model, @man, @type, @address, @date, @notes, 0);";
 
             //Test values
             //string query = "insert into[mssql0800323].[dbo].[AssetDB](AssetName, Model, Manufacturer, AssetType, IPAdd, PurDate, Notes, EmpID)" +
@@ -71,31 +69,32 @@ namespace AssetTrackingSystem
 
             SqlCommand comm = new SqlCommand(query, conn);
              
-                //Change SQL values to box variable values
-                comm.Parameters.Add(new SqlParameter("@name", assetName));
-                comm.Parameters.Add(new SqlParameter("@model", model));
-                comm.Parameters.Add(new SqlParameter("@man", manufacturer));
-                comm.Parameters.Add(new SqlParameter("@type", type));
-                //comm.Parameters.Add(new SqlParameter("address", IP));
-                //comm.Parameters.Add(new SqlParameter("date", purDate));
-                comm.Parameters.Add(new SqlParameter("@notes", note));
-                comm.Parameters.Add(new SqlParameter("@emp", empID));
+            //Change SQL values to box variable values
+            comm.Parameters.Add(new SqlParameter("@name", assetName));
+            comm.Parameters.Add(new SqlParameter("@model", model));
+            comm.Parameters.Add(new SqlParameter("@man", manufacturer));
+            comm.Parameters.Add(new SqlParameter("@type", type));
+            comm.Parameters.Add(new SqlParameter("@address", IP));
+            comm.Parameters.Add(new SqlParameter("@date", purDate));
+            comm.Parameters.Add(new SqlParameter("@notes", note));
+            comm.Parameters.Add(new SqlParameter("@emp", empID));
 
-                try
-                {
-                    conn.Open();
-                    comm.ExecuteNonQuery();
-                    MessageBox.Show("Asset added successfully!");
-                    conn.Close();
-                    cleardata();
-                    displaydata();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error inserting data: " + ex.Message);
-                    conn.Close();
-                }
-            
+            //Execute command with catch for errors
+            try
+            {
+                conn.Open();
+                comm.ExecuteNonQuery();
+                MessageBox.Show("Asset added successfully!");
+                conn.Close();
+                cleardata();
+                displaydata();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error inserting data: " + ex.Message);
+                conn.Close();
+            }
+
         }
 
         private void cleardata()
