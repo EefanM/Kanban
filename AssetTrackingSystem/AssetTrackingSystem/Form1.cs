@@ -138,6 +138,84 @@ namespace AssetTrackingSystem
             displaydata();
         }
 
-      
+        private void updateButton_Click(object sender, EventArgs e)
+        {
+            //Get values from boxes
+            int ID = int.Parse(txtID.Text.ToString());
+            string assetName = txtName.Text.ToString();
+            string model = txtModel.Text.ToString();
+            string manufacturer = txtMan.Text.ToString();
+            string type = txtType.Text.ToString();
+            int IP = int.Parse(txtIP.Text.ToString());
+            DateTime purDate = dateBox.Value;
+            string note = txtNote.Text.ToString();
+            int empID = 0;
+
+            //SQL injection
+            string query = "update [mssql0800323].[dbo].[AssetDB] SET AssetName = @name, Model = @model, Manufacturer = @man, AssetType = @type, IPAdd = @address, PurDate = @date, Notes = @notes, EmpID = @emp " +
+            "where ID = @ID;";
+
+
+            SqlCommand comm = new SqlCommand(query, conn);
+
+            //Change SQL values to box variable values
+            comm.Parameters.Add(new SqlParameter("@ID", ID));
+            comm.Parameters.Add(new SqlParameter("@name", assetName));
+            comm.Parameters.Add(new SqlParameter("@model", model));
+            comm.Parameters.Add(new SqlParameter("@man", manufacturer));
+            comm.Parameters.Add(new SqlParameter("@type", type));
+            comm.Parameters.Add(new SqlParameter("@address", IP));
+            comm.Parameters.Add(new SqlParameter("@date", purDate));
+            comm.Parameters.Add(new SqlParameter("@notes", note));
+            comm.Parameters.Add(new SqlParameter("@emp", empID));
+
+            //Execute command with catch for errors
+            try
+            {
+                conn.Open();
+                comm.ExecuteNonQuery();
+                MessageBox.Show("Asset updated successfully!");
+                conn.Close();
+                cleardata();
+                displaydata();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating data: " + ex.Message);
+                conn.Close();
+            }
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            //Get values from boxes
+            int ID = int.Parse(txtID.Text.ToString());
+           
+            //SQL injection
+            string query = "delete [mssql0800323].[dbo].[AssetDB] where ID = @ID;";
+
+
+            SqlCommand comm = new SqlCommand(query, conn);
+
+            //Change SQL values to box variable values
+            comm.Parameters.Add(new SqlParameter("@ID", ID));
+
+            //Execute command with catch for errors
+            try
+            {
+                conn.Open();
+                comm.ExecuteNonQuery();
+                MessageBox.Show("Asset deleted successfully!");
+                conn.Close();
+                cleardata();
+                displaydata();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating data: " + ex.Message);
+                conn.Close();
+            }
+        }
+    
     }
 }
