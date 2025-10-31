@@ -35,7 +35,6 @@
             this.label2 = new System.Windows.Forms.Label();
             this.txtMan = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txtDate = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txtIP = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -44,12 +43,15 @@
             this.button2 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.button3 = new System.Windows.Forms.Button();
+            this.dateBox = new System.Windows.Forms.DateTimePicker();
+            this.txtNote = new System.Windows.Forms.RichTextBox();
+            this.label7 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(286, 284);
+            this.button1.Location = new System.Drawing.Point(16, 436);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(128, 36);
             this.button1.TabIndex = 0;
@@ -60,7 +62,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(35, 53);
+            this.label1.Location = new System.Drawing.Point(12, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(55, 20);
             this.label1.TabIndex = 1;
@@ -69,7 +71,7 @@
             // 
             // txtName
             // 
-            this.txtName.Location = new System.Drawing.Point(193, 50);
+            this.txtName.Location = new System.Drawing.Point(170, 5);
             this.txtName.MaxLength = 100;
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(221, 26);
@@ -77,7 +79,7 @@
             // 
             // txtModel
             // 
-            this.txtModel.Location = new System.Drawing.Point(193, 82);
+            this.txtModel.Location = new System.Drawing.Point(170, 38);
             this.txtModel.MaxLength = 100;
             this.txtModel.Name = "txtModel";
             this.txtModel.Size = new System.Drawing.Size(221, 26);
@@ -86,7 +88,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(35, 85);
+            this.label2.Location = new System.Drawing.Point(12, 41);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(56, 20);
             this.label2.TabIndex = 3;
@@ -94,7 +96,7 @@
             // 
             // txtMan
             // 
-            this.txtMan.Location = new System.Drawing.Point(193, 114);
+            this.txtMan.Location = new System.Drawing.Point(170, 70);
             this.txtMan.MaxLength = 100;
             this.txtMan.Name = "txtMan";
             this.txtMan.Size = new System.Drawing.Size(221, 26);
@@ -103,26 +105,17 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(35, 117);
+            this.label3.Location = new System.Drawing.Point(12, 73);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(108, 20);
             this.label3.TabIndex = 5;
             this.label3.Text = "Manufacturer:";
             this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
-            // txtDate
-            // 
-            this.txtDate.Location = new System.Drawing.Point(193, 210);
-            this.txtDate.MaxLength = 100;
-            this.txtDate.Name = "txtDate";
-            this.txtDate.Size = new System.Drawing.Size(221, 26);
-            this.txtDate.TabIndex = 12;
-            this.txtDate.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(35, 213);
+            this.label4.Location = new System.Drawing.Point(12, 169);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(119, 20);
             this.label4.TabIndex = 11;
@@ -130,7 +123,7 @@
             // 
             // txtIP
             // 
-            this.txtIP.Location = new System.Drawing.Point(193, 178);
+            this.txtIP.Location = new System.Drawing.Point(170, 134);
             this.txtIP.MaxLength = 100;
             this.txtIP.Name = "txtIP";
             this.txtIP.Size = new System.Drawing.Size(221, 26);
@@ -139,7 +132,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(35, 181);
+            this.label5.Location = new System.Drawing.Point(12, 137);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(91, 20);
             this.label5.TabIndex = 9;
@@ -148,7 +141,7 @@
             // 
             // txtType
             // 
-            this.txtType.Location = new System.Drawing.Point(193, 146);
+            this.txtType.Location = new System.Drawing.Point(170, 102);
             this.txtType.MaxLength = 100;
             this.txtType.Name = "txtType";
             this.txtType.Size = new System.Drawing.Size(221, 26);
@@ -158,7 +151,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(35, 149);
+            this.label6.Location = new System.Drawing.Point(12, 105);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(47, 20);
             this.label6.TabIndex = 7;
@@ -166,7 +159,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(286, 242);
+            this.button2.Location = new System.Drawing.Point(16, 394);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(128, 36);
             this.button2.TabIndex = 13;
@@ -176,32 +169,58 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(443, 50);
+            this.dataGridView1.Location = new System.Drawing.Point(420, 6);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 62;
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(561, 270);
+            this.dataGridView1.Size = new System.Drawing.Size(676, 347);
             this.dataGridView1.TabIndex = 14;
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(286, 326);
+            this.button3.Location = new System.Drawing.Point(150, 396);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(128, 33);
             this.button3.TabIndex = 15;
-            this.button3.Text = "button3";
+            this.button3.Text = "Refresh";
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // dateBox
+            // 
+            this.dateBox.Location = new System.Drawing.Point(170, 164);
+            this.dateBox.Name = "dateBox";
+            this.dateBox.Size = new System.Drawing.Size(221, 26);
+            this.dateBox.TabIndex = 16;
+            // 
+            // txtNote
+            // 
+            this.txtNote.Location = new System.Drawing.Point(16, 239);
+            this.txtNote.Name = "txtNote";
+            this.txtNote.Size = new System.Drawing.Size(375, 149);
+            this.txtNote.TabIndex = 17;
+            this.txtNote.Text = "";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(12, 216);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(55, 20);
+            this.label7.TabIndex = 18;
+            this.label7.Text = "Notes:";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1048, 414);
+            this.ClientSize = new System.Drawing.Size(1108, 538);
+            this.Controls.Add(this.label7);
+            this.Controls.Add(this.txtNote);
+            this.Controls.Add(this.dateBox);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.button2);
-            this.Controls.Add(this.txtDate);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.txtIP);
             this.Controls.Add(this.label5);
@@ -232,7 +251,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtMan;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtDate;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox txtIP;
         private System.Windows.Forms.Label label5;
@@ -241,6 +259,9 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.DateTimePicker dateBox;
+        private System.Windows.Forms.RichTextBox txtNote;
+        private System.Windows.Forms.Label label7;
     }
 }
 
